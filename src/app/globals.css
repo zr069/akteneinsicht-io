@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #fafaf9;
+  --foreground: #1a1a2e;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+/* ── CSS-only reveal animations ── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal {
+  animation: fadeInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.animate-reveal-delay-1 {
+  animation-delay: 0.1s;
+}
+
+.animate-reveal-delay-2 {
+  animation-delay: 0.2s;
+}
+
+.animate-reveal-delay-3 {
+  animation-delay: 0.3s;
+}
+
+.animate-reveal-delay-4 {
+  animation-delay: 0.4s;
+}
+
+/* ── Background gradient drift (CSS-only replacement for framer-motion) ── */
+@keyframes bgDrift1 {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(30px, -20px); }
+  50% { transform: translate(-20px, 15px); }
+  75% { transform: translate(10px, -10px); }
+}
+
+@keyframes bgDrift2 {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-25px, 15px); }
+  50% { transform: translate(15px, -25px); }
+  75% { transform: translate(-5px, 10px); }
+}
+
+.animate-bg-drift-1 {
+  animation: bgDrift1 20s ease-in-out infinite;
+}
+
+.animate-bg-drift-2 {
+  animation: bgDrift2 25s ease-in-out infinite;
+}
+
+/* ── Premium button effect (Linear-inspired) ── */
+.premium-btn,
+.shimmer-btn {
+  position: relative;
+  transition: filter 0.2s ease,
+              box-shadow 0.25s ease,
+              background-color 0.2s ease;
+}
+
+.premium-btn:hover,
+.shimmer-btn:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 4px 16px rgba(15, 118, 110, 0.18),
+              0 1px 3px rgba(15, 118, 110, 0.08);
+}
+
+.premium-btn:active,
+.shimmer-btn:active {
+  filter: brightness(0.97);
+  box-shadow: 0 1px 4px rgba(15, 118, 110, 0.12);
+}
+
+/* ── Glass card ── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+}
+
+/* ── Prose overrides for legal pages ── */
+.prose h2 {
+  color: #0f766e;
+}
+
+.prose a {
+  color: #0f766e;
+}
+
+.prose a:hover {
+  color: #14b8a6;
+}
+
+/* ── Smooth scrollbar ── */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Focus ring styling ── */
+input:focus,
+select:focus,
+textarea:focus {
+  --tw-ring-color: rgba(15, 118, 110, 0.3);
+}
